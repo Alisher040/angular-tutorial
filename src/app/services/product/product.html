@@ -1,0 +1,16 @@
+<app-header>
+
+</app-header>
+ <ul>
+    @for (item of productService.products(); track item.id) {
+        <li class="list"> 
+            {{ item.name }} 
+            <button class="list__button" (click)="addProduct(item)">Добавить</button>
+            <button class="list__button"  (click)="deleteProduct(item)">Убрать</button> 
+        </li>
+    }
+</ul>
+
+
+
+
