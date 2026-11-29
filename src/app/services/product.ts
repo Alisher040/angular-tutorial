@@ -45,7 +45,7 @@ export class ProductService {
 
   deleteProduct(product: ProductType): void {
     this.addedProducts.update((products) => { 
-      return products.filter(p => p !== product);
+      return products.filter(p => p.id !== product.id);
     })
   }
 
