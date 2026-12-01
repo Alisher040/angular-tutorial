@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ProductService } from '../product';
 
 @Component({
   imports: [],
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   styleUrl: './card.scss',
   templateUrl: './card.html',
 })
-export class Card {}
+export class Card {
+  productService = inject(ProductService);
+}

@@ -11,6 +11,8 @@ import { UserService } from '../user-service';
 })
 export class Header {
 
+  productService = inject(ProductService);
+
   userService = inject(UserService, {
     optional: true
   })

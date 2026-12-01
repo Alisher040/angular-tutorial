@@ -13,6 +13,7 @@ interface ProductType {
   selector: 'app-product',
   styleUrl: './product.scss',
   templateUrl: './product.html',
+  providers: [ProductService]
 })
 export class Product {
 

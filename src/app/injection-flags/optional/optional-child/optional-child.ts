@@ -10,8 +10,7 @@ import { OptionalService } from '../optional-service';
 export class OptionalChild {
 
   optionalService = inject(OptionalService, {
-    optional: true,
-    self: true
+    optional: true
   })
 
   ngOnInit() {

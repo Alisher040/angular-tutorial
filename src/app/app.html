@@ -2,4 +2,24 @@
 
 <br>
 <app-product></app-product> -->
-<app-optional></app-optional>
+<!-- <app-optional></app-optional>
+<app-self></app-self>
+<app-self-skip></app-self-skip>
+
+<app-view-providers>
+    <app-view-providers-child></app-view-providers-child>
+</app-view-providers> -->
+<button (click)="navigateTo(12)">Перейти к пользователям</button>
+
+<ul>
+        <li><a routerLink="/" routerLinkActive="active" 
+            >Home
+        </a></li>
+        <li><a routerLink="/admin" 
+            routerLinkActive="active">Admin
+        </a></li>
+        <li><a routerLink="/users" 
+            routerLinkActive="active">About Us
+        </a></li>
+    </ul>
+<router-outlet></router-outlet>
