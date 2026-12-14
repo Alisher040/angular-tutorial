@@ -1,11 +1,11 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  const myToken = sessionStorage.getItem('token')
-  console.log(req.url)
+  const myToken = 'my-test-token';
+
   const reqClone = req.clone({
     setHeaders: {
-      'Authorization': 'Bearer ' + myToken
+      'Authorization': 'Bearer '+ myToken
     }
   })
 

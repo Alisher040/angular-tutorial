@@ -13,21 +13,17 @@ export class Login {
   httpClient = inject(HttpClient)
 
   ngOnInit(){
-
+    this.httpClient.get('http://localhost:3000/rooms?_limit=3')
+      .subscribe(console.log)
   }
 
 
   login() {
-    this.httpClient.post<any>('http://localhost:3000/auth/login', { "login": "admin", "password": "admin123" }).subscribe((userInfo) => {
-      console.log(userInfo.accessToken)
-      sessionStorage.setItem('token', userInfo.accessToken)
-    })
+    
   } 
 
   check() {
-    this.httpClient.get('http://localhost:3000/api/admin/bookings').subscribe(() => {
-
-    })
+    
   }
 
 
