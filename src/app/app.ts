@@ -7,6 +7,10 @@ import { SelfSkip } from './injection-flags/self-skip/self-skip';
 import { ViewProvidersChild } from './view-providers/view-providers-child/view-providers-child';
 import { ViewProviders } from './view-providers/view-providers';
 import { RouterLink, RouterOutlet, RouterLinkActive, Router } from '@angular/router';
+import { RxjsExample } from './rxjs/rxjs-example/rxjs-example';
+import { Http } from './http/http';
+import { Forms } from './forms/forms/forms';
+import { CustomValidators } from './forms/custom-validators/custom-validators';
 
 @Component({
   imports: [
@@ -18,7 +22,11 @@ import { RouterLink, RouterOutlet, RouterLinkActive, Router } from '@angular/rou
     RouterLink,
     ViewProvidersChild,
     ViewProviders,
-    RouterLinkActive
+    RouterLinkActive,
+    RxjsExample,
+    Http,
+    Forms,
+    CustomValidators
 ],
   selector: 'app-root',
   styleUrl: './app.scss',

@@ -1,0 +1,7 @@
+<input #search (keyup)="events$.next(search.value)" type="text"  >
+
+@let users = users$ | async;
+
+@for (item of users; track $index) {
+    {{ item }}
+}

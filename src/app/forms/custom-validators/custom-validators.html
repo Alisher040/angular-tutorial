@@ -1,0 +1,14 @@
+<form [formGroup]="formGroup"> 
+    <input formControlName="max" type="number" placeholder="Max">
+    
+    <input formControlName="min" type="number" placeholder="Min">
+    @if (formGroup.getError('rangeInvalid')) {
+       <span class="error">
+            Максимальная цена должна быть больше минимальной
+        </span> 
+    }
+    
+</form>
+
+
+

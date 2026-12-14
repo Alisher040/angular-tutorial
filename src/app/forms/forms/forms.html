@@ -1,0 +1,79 @@
+<ng-template #errorTemplate>
+    <span class="error">
+        Минимум 5 символов
+    </span>
+</ng-template>
+
+<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" class="form">
+    <input formControlName="username" placeholder="username">
+    @if (username.getError('minlength')) {
+        <ng-container [ngTemplateOutlet]="errorTemplate">
+
+        </ng-container>
+    }
+
+    @if (username.getError('required')) {
+        <ng-container [ngTemplateOutlet]="errorTemplate"></ng-container>
+    }
+    <input formControlName="password" placeholder="password">
+    @if (password.getError('minlength')) {
+        <ng-container [ngTemplateOutlet]="errorTemplate"></ng-container>
+    }
+    <input formControlName="email" placeholder="email">
+    @if (email.getError('email')) {
+        <span class="error">
+            Email incorrect
+        </span>
+    }
+    <!-- @if (email.getError('email')) {
+        <span class="error">
+            Email incorrect
+        </span>
+    } -->
+    <button type="submit" >Отправить</button>
+    <button (click)="formGroup.reset()">Сбросить</button>
+</form>
+
+
+
+@for (control of formArrayFormControl.controls; track $index) {
+    <input [formControl]="control" type="text">
+    @if (control.getError('required')) {
+        <ng-container [ngTemplateOutlet]="errorTemplate"></ng-container>
+    }
+    <br>
+    
+}
+
+<button (click)="add()">Добавить</button>
+
+<!-- 
+<button (click)="addNewUserValue()">Новые данные для юзера</button> -->
+
+
+
+
+
+
+
+
+<!-- 
+<input placeholder="Поиск"  [formControl]="searchFormControl" />
+@if (searchFormControl.getError('required') && searchFormControl.touched) {
+    <br>
+    <span class="error">
+        Field is required
+    </span>
+}
+<br>
+<button (click)="submit()" [disabled]="searchFormControl.invalid">Отправить</button>
+
+<button (click)="reset()">Сбросить</button>
+
+
+@if (searchFormControl.getError('minlength')) {
+    <br>
+    <span class="error">
+        Минимум 8 символов
+    </span>
+} -->
